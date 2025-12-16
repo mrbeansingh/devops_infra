@@ -1,0 +1,68 @@
+trigger: none
+pool: infrapool
+
+stages:
+
+ - stage: installi
+   displayName: terrafrom intsll & init
+   jobs:
+    - job:  initintatll 
+      displayName: terrafrom install
+      steps:
+      - task: TerraformInstaller@1
+        inputs:
+          terraformVersion: 'latest'
+
+ - stage: initplanvalidate
+   displayName: terrafrom init plan validate fmt
+   dependsOn: installi
+   jobs:
+     - job: 
+       displayName: validation job
+       steps:
+       - task: TerraformTask@5
+         displayName: terrafom init
+         inputs:
+           provider: 'azurerm'
+           command: 'init'
+           workingDirectory: '$(System.DefaultWorkingDirectory)\Envirnoments\dev-env'
+           backendServiceArm: 'infra-service-connection'
+           backendAzureRmResourceGroupName: 'rg-tfstate'
+           backendAzureRmStorageAccountName: 'terraguardtfstate'
+           backendAzureRmContainerName: 'tfstate'
+           backendAzureRmKey: 'dev/terraform.tfstate'
+       - task: TerraformTask@5
+         inputs:
+           provider: 'azurerm'
+           command: 'plan'
+           workingDirectory: '$(System.DefaultWorkingDirectory)/Envirnoments\dev-env'
+           environmentServiceNameAzureRM: 'infra-service-connection'
+
+ - stage: apply 
+   displayName: terrafrom apply
+   dependsOn: initplanvalidate 
+   jobs:
+     - job: 
+       steps:
+       - task: TerraformTask@5
+         displayName: terrafom init
+         inputs:
+           provider: 'azurerm'
+           command: 'init'
+           workingDirectory: '$(System.DefaultWorkingDirectory)\Envirnoments\dev-env'
+           backendServiceArm: 'infra-service-connection'
+           backendAzureRmResourceGroupName: 'rg-tfstate'
+           backendAzureRmStorageAccountName: 'terraguardtfstate'
+           backendAzureRmContainerName: 'tfstate'
+           backendAzureRmKey: 'dev/terraform.tfstate'
+           
+       - task: TerraformTask@5
+         inputs:
+           provider: 'azurerm'
+           command: 'apply'
+           workingDirectory: '$(System.DefaultWorkingDirectory)/Envirnoments\dev-env'
+           environmentServiceNameAzureRM: 'infra-service-connection'
+
+       
+      
+        
