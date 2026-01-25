@@ -13,13 +13,14 @@ resource "azurerm_network_interface" "example" {
 }
 
 resource "azurerm_linux_virtual_machine" "vm" {
-  for_each            = var.virtual_machine
-  name                = each.value.vm_name
-  resource_group_name = each.value.resource_group_name
-  location            = each.value.location
-  size                = each.value.size
-  admin_username      = data.azurerm_key_vault_secret.username[each.key].name
-  admin_password      = data.azurerm_key_vault_secret.password[each.key].name
+  for_each                        = var.virtual_machine
+  name                            = each.value.vm_name
+  resource_group_name             = each.value.resource_group_name
+  location                        = each.value.location
+  size                            = each.value.size
+  admin_username                  = data.azurerm_key_vault_secret.username[each.key].value
+  admin_password                  = data.azurerm_key_vault_secret.password[each.key].value
+  disable_password_authentication = false
   network_interface_ids = [
     azurerm_network_interface.example[each.key].id,
   ]

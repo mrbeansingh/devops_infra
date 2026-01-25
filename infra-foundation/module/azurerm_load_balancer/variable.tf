@@ -13,6 +13,7 @@ variable "azure_lb" {
     port                  = number
     ip_configuration_name = string
     nic_name              = string
+    lb_pip_name           = string
   }))
 
 }

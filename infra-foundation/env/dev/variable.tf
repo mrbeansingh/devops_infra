@@ -6,6 +6,7 @@ variable "bastion" {
     ip_configuration_name = string
     virtual_network_name  = string
     pip_name              = string
+    subnet_name           = string
   }))
 
 }
@@ -45,6 +46,7 @@ variable "azure_lb" {
     port                  = number
     ip_configuration_name = string
     nic_name              = string
+    lb_pip_name           = string
   }))
 
 }
@@ -84,7 +86,7 @@ variable "azure_pip_vm" {
 
 }
 
-variable "azure_resource_group" {
+variable "rg" {
   type = map(object({
     name     = string
     location = string
@@ -118,6 +120,7 @@ variable "sql_server" {
     key_vault_name      = string
     sql_server_username = string
     sql_server_password = string
+    server_version      = string
   }))
 
 }
@@ -170,6 +173,7 @@ variable "virtual_machine" {
     key_vault_name                = string
     vm_user_name                  = string
     vm_pass_name                  = string
+    subnet_name                   = string
 
   }))
 }
@@ -180,7 +184,7 @@ variable "azure_virtual_network" {
     location            = string
     resource_group_name = string
     address_space       = list(string)
-    dns_servers         = list(string)
+    dns_servers         = optional(list(string))
     tags                = optional(map(string))
     subnet = map(object({
       subnet_name      = string

@@ -4,7 +4,7 @@ variable "azure_virtual_network" {
     location            = string
     resource_group_name = string
     address_space       = list(string)
-    dns_servers         = list(string)
+    dns_servers         = optional(list(string))
     tags                = optional(map(string))
     subnet = map(object({
       subnet_name      = string

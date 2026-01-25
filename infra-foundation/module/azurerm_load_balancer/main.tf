@@ -25,6 +25,8 @@ resource "azurerm_lb_rule" "lb_rule" {
   frontend_port                  = each.value.frontend_port
   backend_port                   = each.value.backend_port
   frontend_ip_configuration_name = each.value.fip_name
+  probe_id                       = azurerm_lb_probe.hp[each.key].id
+  backend_address_pool_ids       = [azurerm_lb_backend_address_pool.BackEndAddressPool[each.key].id]
 }
 
 

@@ -18,6 +18,7 @@ variable "virtual_machine" {
     key_vault_name                = string
     vm_user_name                  = string
     vm_pass_name                  = string
+    subnet_name                   = string
 
   }))
 }

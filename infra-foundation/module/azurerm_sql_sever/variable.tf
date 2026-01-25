@@ -8,6 +8,7 @@ variable "sql_server" {
     key_vault_name      = string
     sql_server_username = string
     sql_server_password = string
+    server_version      = string
   }))
 
 }
